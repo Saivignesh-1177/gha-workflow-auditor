@@ -33,7 +33,7 @@
 <text x="16" y="405" fill="#d0d0d0" opacity="0">           No 'permissions:' block, so GITHUB_TOKEN gets the repo<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.18586;1" calcMode="discrete" dur="14.14s" repeatCount="indefinite"/></text>
 <text x="16" y="424" fill="#d0d0d0" opacity="0">             default (often write-all). Declare least privilege, e.g.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.18822;1" calcMode="discrete" dur="14.14s" repeatCount="indefinite"/></text>
 <text x="16" y="443" fill="#d0d0d0" opacity="0">             'contents: read'.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.19057;1" calcMode="discrete" dur="14.14s" repeatCount="indefinite"/></text>
-<text x="16" y="462" fill="#6e6e6e" opacity="0">[... 6 more lines, see full output in the repo ...]<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.19293;1" calcMode="discrete" dur="14.14s" repeatCount="indefinite"/></text>
+<text x="16" y="462" fill="#6e6e6e" opacity="0">[... 6 more lines, run the command to see all ...]<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.19293;1" calcMode="discrete" dur="14.14s" repeatCount="indefinite"/></text>
 <text x="16" y="481" clip-path="url(#c23)"><tspan fill="#b08900">$ </tspan><tspan fill="#ffffff">python -m ghaudit examples/hardened.yml</tspan></text>
 <text x="16" y="500" fill="#d0d0d0" opacity="0">examples/hardened.yml: 0 finding(s)<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.37036;1" calcMode="discrete" dur="14.14s" repeatCount="indefinite"/></text>
 <text x="16" y="519" clip-path="url(#c25)"><tspan fill="#b08900">$ </tspan><tspan fill="#ffffff">python -m ghaudit .github/workflows --fail-on low</tspan></text>

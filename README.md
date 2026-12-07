@@ -25,7 +25,7 @@ python -m ghaudit examples/hardened.yml           # 0 findings, exit code 0
 python -m ghaudit path/to/your-repo/.github/workflows
 ```
 
-I timed this from a fresh clone into an empty folder on a Windows laptop: 71 seconds end to end, almost all of
+I timed this twice from a fresh clone into an empty folder on a Windows laptop: 66 and 71 seconds end to end, almost all of
 it `git clone`, `venv` and `pip install`. The audit itself takes under a second.
 
 ## Checks

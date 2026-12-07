@@ -76,7 +76,7 @@ def cut(lines: list[str], n: int, keep: str) -> list[str]:
     if n <= 0 or len(lines) <= n:
         return lines
     hidden = len(lines) - n
-    note = f"[... {hidden} more lines, see full output in the repo ...]"
+    note = f"[... {hidden} more lines, run the command to see all ...]"
     if keep == "tail":
         return [note] + lines[-n:]
     if keep == "both":

@@ -87,14 +87,14 @@ def cut(lines: list[str], n: int, keep: str) -> list[str]:
 
 def colour(line: str) -> str:
     if line.startswith("[... "):
-        return "#7d8590"
+        return "#6e6e6e"
     if RED.search(line):
-        return "#ff7b72"
+        return "#ff6b5e"
     if YELLOW.search(line):
-        return "#e3b341"
+        return "#d9b44a"
     if GREEN.search(line):
-        return "#7ee787"
-    return "#c9d1d9"
+        return "#8fd18f"
+    return "#d0d0d0"
 
 
 def main() -> int:
@@ -136,13 +136,18 @@ def main() -> int:
     def kt(x: float) -> str:
         return f"{min(max(x / total, 0.0), 1.0):.5f}"
 
+    accent = spec.get("accent", "#e8590c")
+    label = escape(spec.get("title", ""))
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(spec.get("title", "terminal demo"))}">',
-        f"<title>{escape(spec.get('title', 'terminal demo'))}</title>",
-        '<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;white-space:pre}</style>',
-        f'<rect width="{width}" height="{height}" rx="8" fill="#0d1117" stroke="#30363d"/>',
-        '<circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/><circle cx="58" cy="16" r="6" fill="#27c93f"/>',
-        f'<text x="{width / 2}" y="21" fill="#7d8590" text-anchor="middle" style="font-size:12px">{escape(spec.get("title", ""))}</text>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{label}">',
+        f"<title>{label}</title>",
+        '<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;white-space:pre}'
+        '.lab{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;font-size:12px}</style>',
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" fill="#000" stroke="#3a3a3a"/>',
+        f'<line x1="0" y1="26.5" x2="{width}" y2="26.5" stroke="#3a3a3a"/>',
+        f'<rect x="0" y="0" width="4" height="26" fill="{accent}"/>',
+        f'<text class="lab" x="{PAD_X}" y="18" fill="#bdbdbd">{label}</text>',
+        f'<text class="lab" x="{width - PAD_X}" y="18" fill="#6e6e6e" text-anchor="end">recorded from a real run</text>',
         "<defs>",
     ]
     clips = []
@@ -160,12 +165,12 @@ def main() -> int:
             p = len(prompt)
             body.append(
                 f'<text x="{PAD_X}" y="{y}" clip-path="url(#c{i})">'
-                f'<tspan fill="#7ee787">{escape(text[:p])}</tspan><tspan fill="#e6edf3">{escape(text[p:])}</tspan></text>'
+                f'<tspan fill="{accent}">{escape(text[:p])}</tspan><tspan fill="#ffffff">{escape(text[p:])}</tspan></text>'
             )
         elif kind == "cursor":
             body.append(
-                f'<g opacity="0">{vis}<text x="{PAD_X}" y="{y}" fill="#7ee787">{escape(text)}</text>'
-                f'<rect x="{PAD_X + len(text) * CHAR_W}" y="{y - 13}" width="8" height="16" fill="#e6edf3">'
+                f'<g opacity="0">{vis}<text x="{PAD_X}" y="{y}" fill="{accent}">{escape(text)}</text>'
+                f'<rect x="{PAD_X + len(text) * CHAR_W}" y="{y - 13}" width="8" height="16" fill="#ffffff">'
                 f'<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></g>'
             )
         else:

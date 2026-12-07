@@ -5,6 +5,7 @@ and optionally write SARIF. There is no network access and no state between runs
 
 ```mermaid
 flowchart LR
+  classDef accent fill:#fff,stroke:#b08900,stroke-width:2px,color:#000
   A[".github/workflows/*.yml<br/>or one file"] --> B["collect()<br/>__main__.py"]
   B --> C["yaml.safe_load<br/>(PyYAML)"]
   C --> D{"ALL_CHECKS<br/>checks.py"}
@@ -18,7 +19,7 @@ flowchart LR
   R1 & R2 & R3 & R4 & R5 & R6 & R8 --> F["list[Finding]<br/>rule, severity, message, job, step"]
   F --> T[Text report on stdout]
   F --> S["SARIF 2.1.0 (--sarif)"]
-  F --> X["Exit code<br/>1 if any finding >= --fail-on"]
+  F --> X["Exit code<br/>1 if any finding >= --fail-on"]:::accent
   S --> GH[GitHub code scanning]
 ```
 

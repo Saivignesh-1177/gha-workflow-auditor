@@ -1,6 +1,6 @@
 # GitHub Actions Workflow Auditor (`ghaudit`)
 
-![ci](https://github.com/Saivignesh-1177/gha-workflow-auditor/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/Saivignesh-1177/gha-workflow-auditor/actions/workflows/ci.yml/badge.svg) [![license](https://img.shields.io/github/license/Saivignesh-1177/gha-workflow-auditor)](LICENSE)
 
 CI/CD pipelines hold the keys to production, which makes them a prime supply-chain target (OWASP **CICD-SEC
 Top 10**, SLSA). `ghaudit` statically audits GitHub Actions workflows for the misconfigurations behind real

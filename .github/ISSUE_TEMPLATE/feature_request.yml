@@ -1,0 +1,30 @@
+name: Feature or new rule
+description: Suggest a new check, an output format, or a change to an existing rule.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What risk or problem should ghaudit catch?
+      description: If there is a public incident, advisory or write-up, link it.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal workflow that shows it
+      description: A trimmed workflow that should produce a finding, and if possible a near miss that should not.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Do other tools already catch this?
+      description: For example zizmor, actionlint or Scorecard, and how their behaviour differs.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to send a pull request for this.

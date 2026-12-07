@@ -1,0 +1,10 @@
+{
+  "title": "ghaudit: vulnerable workflow, hardened workflow, this repo's own CI",
+  "out": "docs/demo/demo.svg",
+  "width_cols": 100,
+  "steps": [
+    {"cmd": "python -m ghaudit examples/vulnerable.yml", "max_lines": 17, "keep": "head", "expect_exit": 1},
+    {"cmd": "python -m ghaudit examples/hardened.yml", "max_lines": 4, "expect_exit": 0},
+    {"cmd": "python -m ghaudit .github/workflows --fail-on low", "max_lines": 4, "expect_exit": 0}
+  ]
+}

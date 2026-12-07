@@ -11,6 +11,7 @@ from pathlib import Path
 
 import yaml
 
+from . import __version__
 from .checks import ALL_CHECKS, Finding
 
 ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}
@@ -36,7 +37,7 @@ def to_sarif(results: dict[Path, list[Finding]]) -> dict:
         "version": "2.1.0",
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "runs": [{
-            "tool": {"driver": {"name": "ghaudit", "version": "0.1.0",
+            "tool": {"driver": {"name": "ghaudit", "version": __version__,
                                 "rules": [{"id": r, "name": r} for r in rules]}},
             "results": [{
                 "ruleId": f.rule, "level": SARIF_LEVEL[f.severity],

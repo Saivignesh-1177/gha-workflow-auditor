@@ -1,11 +1,10 @@
-# ghaudit: GitHub Actions workflow auditor
+<p align="center">
+  <img src="docs/header.png" width="100%" alt="gha-workflow-auditor: Static checks for the workflow mistakes behind real supply-chain incidents. 9 → 0 findings, vulnerable → hardened; 388 public workflows, 0 parse errors; 40 tests">
+</p>
 
-Static checks for the GitHub Actions mistakes behind real supply-chain incidents (unpinned actions, script injection, pwn requests, token scope), with SARIF output for code scanning.
+**`ghaudit` runs static checks for the GitHub Actions mistakes behind real supply-chain incidents (unpinned actions, script injection, pwn requests, token scope), with SARIF output for code scanning.** 9 findings on the vulnerable example, 0 on the hardened one, and 388 workflow files from seven large projects parsed with 0 errors.
 
-[![ci](https://github.com/Saivignesh-1177/gha-workflow-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/gha-workflow-auditor/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/Saivignesh-1177/gha-workflow-auditor)](https://github.com/Saivignesh-1177/gha-workflow-auditor/releases)
-[![license](https://img.shields.io/github/license/Saivignesh-1177/gha-workflow-auditor)](LICENSE)
-![python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
+[![CI](https://github.com/Saivignesh-1177/gha-workflow-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/gha-workflow-auditor/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Saivignesh-1177/gha-workflow-auditor)](https://github.com/Saivignesh-1177/gha-workflow-auditor/releases) [![license](https://img.shields.io/github/license/Saivignesh-1177/gha-workflow-auditor)](LICENSE)
 
 ![ghaudit run against a vulnerable workflow, its hardened version, and this repo's own CI](docs/demo/demo.svg)
 

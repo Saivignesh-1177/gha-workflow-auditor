@@ -47,8 +47,8 @@ Severity is graded: first-party `actions/*` on a tag is *low*, a third-party act
 ### The example workflows
 
 [`examples/vulnerable.yml`](examples/vulnerable.yml) triggers all 8 rules (9 findings).
-[`examples/hardened.yml`](examples/hardened.yml) is the remediated version and comes back clean. The 40 unit tests in
-[`tests/test_checks.py`](tests/test_checks.py) pin down each rule, including the cases it must not flag.
+[`examples/hardened.yml`](examples/hardened.yml) is the remediated version and comes back clean. The 42 unit tests in
+[`tests/test_checks.py`](tests/test_checks.py) pin down each rule, including the cases it must not flag, and the CLI exit codes.
 
 ### Workflows of seven public projects
 
@@ -145,12 +145,12 @@ for secrets echoed or written to files. What it lacks is most of everything else
 
 ```bash
 pip install -r requirements.txt
-python -m ghaudit .github/workflows                       # report, exit 1 on high+
+python -m ghaudit .github/workflows                       # report, exit 1 on high+, exit 2 if the path does not exist
 python -m ghaudit .github/workflows --fail-on critical --sarif ghaudit.sarif
 python -m unittest -v
 ```
 
-In CI (this repo's own [`ci.yml`](.github/workflows/ci.yml) does exactly this, with every action pinned to a SHA):
+In CI (this repo's own [`ci.yml`](.github/workflows/ci.yml) does this with every action pinned to a SHA; it uploads the SARIF on pushes only, so its `if:` is `always() && github.event_name == 'push'`):
 
 ```yaml
       - run: python -m ghaudit .github/workflows --fail-on high --sarif ghaudit.sarif

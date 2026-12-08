@@ -1,9 +1,12 @@
+import contextlib
+import io
+import tempfile
 import unittest
 from pathlib import Path
 
 import yaml
 
-from ghaudit.__main__ import audit_file, to_sarif
+from ghaudit.__main__ import audit_file, main, to_sarif
 
 EX = Path(__file__).resolve().parents[1] / "examples"
 
@@ -29,6 +32,26 @@ class Examples(unittest.TestCase):
         sarif = to_sarif({EX / "vulnerable.yml": audit_file(EX / "vulnerable.yml")})
         self.assertEqual(sarif["version"], "2.1.0")
         self.assertTrue(sarif["runs"][0]["results"])
+
+
+class Cli(unittest.TestCase):
+    def run_cli(self, *argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main([str(a) for a in argv])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_missing_target_is_an_error_not_a_clean_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out, err = self.run_cli(Path(tmp) / ".github" / "workfows")
+        self.assertEqual(code, 2)
+        self.assertIn("does not exist", err)
+        self.assertEqual(out, "")
+
+    def test_exit_codes_for_the_examples(self):
+        root = Path(__file__).resolve().parents[1] / "examples"
+        self.assertEqual(self.run_cli(root / "vulnerable.yml")[0], 1)
+        self.assertEqual(self.run_cli(root / "hardened.yml")[0], 0)
 
 
 class Checks(unittest.TestCase):

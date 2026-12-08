@@ -3,6 +3,8 @@
   python -m ghaudit .github/workflows               human-readable report
   python -m ghaudit .github/workflows --sarif out.sarif   for GitHub code scanning
   --fail-on high    exit 1 if any finding is at or above this severity (default: high)
+
+Exit codes: 0 no finding at or above --fail-on, 1 at least one, 2 the target does not exist.
 """
 import argparse
 import json
@@ -56,6 +58,10 @@ def main(argv=None) -> int:
     ap.add_argument("--fail-on", default="high", choices=list(ORDER))
     args = ap.parse_args(argv)
 
+    if not args.target.exists():
+        # A typo in the path must not look like a clean run.
+        print(f"ghaudit: error: {args.target.as_posix()} does not exist", file=sys.stderr)
+        return 2
     results = collect(args.target)
     worst = -1
     for path, findings in results.items():

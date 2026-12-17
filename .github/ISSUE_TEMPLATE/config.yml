@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Saivignesh-1177/gha-workflow-auditor/security/advisories/new
+    about: Private report through GitHub Security Advisories. Please do not open a public issue.

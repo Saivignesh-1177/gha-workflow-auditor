@@ -17,6 +17,7 @@ import yaml
 
 from . import __version__
 from .checks import ALL_CHECKS, Finding
+from .load import load
 
 ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 SARIF_LEVEL = {"low": "note", "medium": "warning", "high": "error", "critical": "error"}
@@ -29,7 +30,7 @@ class NotAudited(Exception):
 def audit_file(path: Path) -> list[Finding]:
     try:
         raw = path.read_text(encoding="utf-8")
-        wf = yaml.safe_load(raw) or {}
+        wf = load(raw) or {}
     except (OSError, ValueError, RecursionError, yaml.YAMLError) as e:
         raise NotAudited(f"not readable as YAML ({type(e).__name__})") from e
     if not isinstance(wf, dict):

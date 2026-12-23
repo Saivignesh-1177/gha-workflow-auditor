@@ -7,7 +7,7 @@ and optionally write SARIF. There is no network access and no state between runs
 flowchart LR
   classDef accent fill:#fff,stroke:#b08900,stroke-width:2px,color:#000
   A[".github/workflows/*.yml<br/>or one file"] --> B["collect()<br/>__main__.py"]
-  B --> C["yaml.safe_load<br/>(PyYAML)"]
+  B --> C["load.load()<br/>(PyYAML, compiled reader)"]
   C --> D{"ALL_CHECKS<br/>checks.py"}
   D --> R1[GHA001 unpinned uses]
   D --> R2[GHA002 script injection]
@@ -28,8 +28,10 @@ flowchart LR
 | Path | Role |
 |---|---|
 | `ghaudit/__main__.py` | CLI: argument parsing, file collection, text report, SARIF writer, exit code |
+| `ghaudit/load.py` | Reads YAML with PyYAML's compiled reader and keeps the line of every value |
 | `ghaudit/checks.py` | The `Finding` dataclass, helpers, the eight check functions and `ALL_CHECKS` |
 | `tests/test_checks.py` | One or more tests per rule, including cases that must not fire |
+| `tests/test_load.py` | The reader gives the same data as PyYAML's own, and stays fast |
 | `examples/` | A workflow that triggers every rule and its remediated version |
 | `tools/render_demo.py` | Runs the commands in `docs/demo/demo.json` and renders the README animation |
 | `tools/scan_public.py` | Sparse-clones public repos and counts findings per rule (the Results table) |
@@ -53,7 +55,7 @@ Three helpers do most of the shared work:
   `startsWith(...)`. The parser is about 110 lines and removes both problems.
 - **Severity reflects who controls the ref.** A first-party `actions/*` tag is low, a third-party tag is high,
   because the tj-actions incident was a third-party tag being moved.
-- **SARIF line numbers are 1 for now.** PyYAML's default loader drops positions. Fixing this means a loader that
-  keeps `start_mark`; it is tracked as an open issue.
+- **SARIF line numbers are 1 for now.** `load.py` keeps the line of every value (`line_of`), but the checks do not
+  pass it on yet; it is tracked as an open issue.
 - **No network.** Verifying that a SHA belongs to the tag in its comment would need the GitHub API. I kept the
   tool offline so it can run anywhere, including on untrusted forks, and listed the check as a limit.

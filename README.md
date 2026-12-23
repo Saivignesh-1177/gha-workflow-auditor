@@ -105,13 +105,15 @@ problem on `examples/vulnerable.yml`.
 | Self-hosted runner on PRs (GHA008) | yes | no | yes (`self-hosted-runner`) | no |
 | `hardened.yml` | 0 findings | 0 findings | not run | not run |
 
-On the 164 PyTorch workflow files zizmor finished in about 4 seconds; ghaudit took between 8 and 20 seconds across
-my runs. zizmor is the faster and more complete tool.
+On 2026-12-23 I timed both on the PyTorch workflow folder (commit `f0770cddb1f5`), offline, on a 4-core Linux machine, taking
+turns for 10 rounds: ghaudit 0.21 seconds, zizmor 0.52 (medians), ghaudit faster in every round. zizmor checks many more
+rules in that time and is the more complete tool. ghaudit needs PyYAML's compiled reader for this speed; the usual `pip`
+packages include it.
 
 ## Why this exists
 
 I wanted to understand GitHub Actions attacks well enough to write the detections myself, and to have a checker
-small enough that a reviewer can read all of it. ghaudit is under 500 lines of Python with one dependency
+small enough that a reviewer can read all of it. ghaudit is about 620 lines of Python with one dependency
 (PyYAML). Each rule is one function that takes the parsed workflow and returns findings, so adding a rule means
 writing one function and two tests, one that must fire and one that must not.
 
